@@ -1,0 +1,82 @@
+{
+  "orders": {
+    "P-411": {
+      "vendor": "V-7",
+      "currency": "EUR",
+      "lines": [
+        [
+          "A17",
+          2,
+          "40.00"
+        ],
+        [
+          "B02",
+          1,
+          "20.00"
+        ]
+      ]
+    },
+    "P-630": {
+      "vendor": "V-2",
+      "currency": "USD",
+      "lines": [
+        [
+          "MX5",
+          12,
+          "9.00"
+        ],
+        [
+          "KP8",
+          5,
+          "12.00"
+        ]
+      ]
+    }
+  },
+  "seen": [
+    [
+      "V-7",
+      "RN-12"
+    ]
+  ],
+  "expected": {
+    "10": "price",
+    "11": "match",
+    "12": "duplicate",
+    "13": "incomplete",
+    "14": "match",
+    "15": "subtotal",
+    "16": "header",
+    "17": "incomplete",
+    "18": "match",
+    "01": "match",
+    "02": "match",
+    "03": "quantity",
+    "04": "match",
+    "05": "price",
+    "06": "header",
+    "07": "match",
+    "08": "items",
+    "09": "arithmetic"
+  },
+  "documents": {
+    "10": "Vendor V-7 | PO P-411 | EUR | Invoice RN-10\nA17  2 × 41.00\nB02  1 × 18.00\nNet 100.00",
+    "11": "Invoice TK-11 | Supplier V-2 | PO P-630 | USD\nالصنف MX5، الكمية ١٢، سعر الوحدة ٩٫٠٠\nالصنف KP8، الكمية ٥، سعر الوحدة ١٢٫٠٠\nالمجموع قبل الضريبة ١٦٨٫٠٠",
+    "12": "Vendor V-7 | PO P-411 | EUR | Invoice RN-12\nA17  2 × 40.00\nB02  1 × 20.00\nNet 100.00",
+    "13": "Supplier V-2 | Order P-630 | USD | Inv TK-13\nMX5   12 × 9.00\nKP8   5 × 12.00\nSubtotal [unreadable]",
+    "14": "Invoice RN-14 | Vendor V-7 | PO P-411 | EUR\nA17  2 × 40.10\nB02  1 × 20.00\nNet 100.20\nVAT 20.04 | Total 120.24",
+    "15": "Supplier V-2 | Order P-630 | USD | Inv TK-15\nMX5  12 × 9.10\nKP8  5 × 12.00\nSubtotal 169.20",
+    "16": "Invoice RN-16 | Vendor V-9 | PO P-411 | EUR\nA17 2 × 40.00\nB02 1 × 20.00\nNet 100.00",
+    "17": "Supplier V-2 | Order P-630 | USD | Inv TK-17\nKP8 5 × 12.00\n--- End of page 1 of 2 ---\n[page 2 missing]\nSubtotal 168.00",
+    "18": "Invoice RN-18 | Vendor V-7 | PO P-411 | EUR\nB02 | 1 unit @ 19,90\nA17 | 2 units @ 39,80\nNet 99,50",
+    "01": "Vendor V-7 | PO P-411 | EUR | Invoice RN-01\nA17  2 × 40.00\nB02  1 × 20.00\nNet 100.00",
+    "02": "Vendor V-7 | PO P-411 | EUR | Invoice RN-02\nA17  2 × 40.20\nB02  1 × 20.10\nNet 100.50",
+    "03": "Vendor V-7 | PO P-411 | EUR | Invoice RN-03\nA17  1 × 40.00\nB02  3 × 20.00\nNet 100.00",
+    "04": "Supplier V-2 | Order P-630 | USD | Inv TK-04\nCases KP8 | five units | USD 12 each\nPads MX5 | 12 units | USD 9 each\nSubtotal 168.00 | Freight 9.00 | Total due 177.00",
+    "05": "Vendor V-7 | PO P-411 | EUR | Invoice RN-05\nA17  2 × 40.21\nB02  1 × 20.00\nNet 100.42",
+    "06": "Invoice RN-06 | PO P-411 | Vendor V-7 | USD\nA17  2 × 40.00\nB02  1 × 20.00\nNet 100.00",
+    "07": "Supplier V-2 | Order P-630 | USD | Inv TK-07\nKP8  5 × 12.00\nMX5  8 × 9.00\nMX5  4 × 9.00\nSubtotal 168.00",
+    "08": "Vendor V-7 | PO P-411 | EUR | Invoice RN-08\nA17  2 × 40.00\nB0Z  1 × 20.00\nNet 100.00",
+    "09": "Supplier V-2 | Order P-630 | USD | Inv TK-09\nMX5 12 units @ 9.00\nKP8 5 units @ 12.00\nSubtotal 168.02"
+  }
+}
