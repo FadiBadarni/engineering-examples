@@ -21,6 +21,10 @@ A retry after a lost response is a different case. Two identical requests with t
 
 [Run the PostgreSQL test](booking-api/#reproduce) or [see how the two requests meet](booking-api/test_booking.py). The tests use a temporary local database and in-process HTTP requests.
 
+## [Can a single byte make a degree disappear?](pdf-roles/)
+
+A Java check runs Poppler against my public CV and a one-byte control. The two pages render identically. The control loses eight text runs from the document’s structural reading, even though both commands return success.
+
 ## How these examples were made
 
-Both examples use fictional data. Codex assisted with the design, implementation, tests and documentation. Claude Fable 5.2 and Claude Opus 5.5 each extracted the invoice text into structured fields without seeing the orders or expected decisions. The [invoice notes](invoice-review/#how-this-was-built) describe what the comparison can establish.
+The invoice and booking examples use fictional data. The PDF check uses my published CV. Codex assisted with the design, implementation, tests and documentation. Claude Fable 5.2 and Claude Opus 5.5 each extracted the invoice text into structured fields without seeing the orders or expected decisions. The [invoice notes](invoice-review/#how-this-was-built) describe what the comparison can establish.
