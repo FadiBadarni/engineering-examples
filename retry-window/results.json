@@ -1,0 +1,1882 @@
+[
+  {
+    "policy": "key",
+    "fault": "none",
+    "delayMs": 0,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "before",
+    "delayMs": 3600000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "before",
+    "delayMs": 86339999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "before",
+    "delayMs": 86340000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "before",
+    "delayMs": 86399999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "before",
+    "delayMs": 86400000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "before",
+    "delayMs": 86400001,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "before",
+    "delayMs": 259200000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "before",
+    "delayMs": 2592000000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "accepted",
+    "delayMs": 3600000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "accepted",
+    "delayMs": 86339999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "accepted",
+    "delayMs": 86340000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "accepted",
+    "delayMs": 86399999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "accepted",
+    "delayMs": 86400000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "accepted",
+    "delayMs": 86400001,
+    "accepted": 2,
+    "outcome": "duplicate",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "accepted",
+    "delayMs": 259200000,
+    "accepted": 2,
+    "outcome": "duplicate",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "accepted",
+    "delayMs": 2592000000,
+    "accepted": 2,
+    "outcome": "duplicate",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "saved",
+    "delayMs": 3600000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "saved",
+    "delayMs": 86339999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "saved",
+    "delayMs": 86340000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "saved",
+    "delayMs": 86399999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "saved",
+    "delayMs": 86400000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "saved",
+    "delayMs": 86400001,
+    "accepted": 2,
+    "outcome": "duplicate",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "saved",
+    "delayMs": 259200000,
+    "accepted": 2,
+    "outcome": "duplicate",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "key",
+    "fault": "saved",
+    "delayMs": 2592000000,
+    "accepted": 2,
+    "outcome": "duplicate",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "none",
+    "delayMs": 0,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "before",
+    "delayMs": 3600000,
+    "accepted": 0,
+    "outcome": "missing",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "before",
+    "delayMs": 86339999,
+    "accepted": 0,
+    "outcome": "missing",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "before",
+    "delayMs": 86340000,
+    "accepted": 0,
+    "outcome": "missing",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "before",
+    "delayMs": 86399999,
+    "accepted": 0,
+    "outcome": "missing",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "before",
+    "delayMs": 86400000,
+    "accepted": 0,
+    "outcome": "missing",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "before",
+    "delayMs": 86400001,
+    "accepted": 0,
+    "outcome": "missing",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "before",
+    "delayMs": 259200000,
+    "accepted": 0,
+    "outcome": "missing",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "before",
+    "delayMs": 2592000000,
+    "accepted": 0,
+    "outcome": "missing",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "accepted",
+    "delayMs": 3600000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "accepted",
+    "delayMs": 86339999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "accepted",
+    "delayMs": 86340000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "accepted",
+    "delayMs": 86399999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "accepted",
+    "delayMs": 86400000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "accepted",
+    "delayMs": 86400001,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "accepted",
+    "delayMs": 259200000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "accepted",
+    "delayMs": 2592000000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "saved",
+    "delayMs": 3600000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "saved",
+    "delayMs": 86339999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "saved",
+    "delayMs": 86340000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "saved",
+    "delayMs": 86399999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "saved",
+    "delayMs": 86400000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "saved",
+    "delayMs": 86400001,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "saved",
+    "delayMs": 259200000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "early",
+    "fault": "saved",
+    "delayMs": 2592000000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "none",
+    "delayMs": 0,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "before",
+    "delayMs": 3600000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "before",
+    "delayMs": 86339999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "before",
+    "delayMs": 86340000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "before",
+    "delayMs": 86399999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "before",
+    "delayMs": 86400000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "before",
+    "delayMs": 86400001,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "before",
+    "delayMs": 259200000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "before",
+    "delayMs": 2592000000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "accepted",
+    "delayMs": 3600000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "accepted",
+    "delayMs": 86339999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "accepted",
+    "delayMs": 86340000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "accepted",
+    "delayMs": 86399999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "accepted",
+    "delayMs": 86400000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "accepted",
+    "delayMs": 86400001,
+    "accepted": 2,
+    "outcome": "duplicate",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "accepted",
+    "delayMs": 259200000,
+    "accepted": 2,
+    "outcome": "duplicate",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "accepted",
+    "delayMs": 2592000000,
+    "accepted": 2,
+    "outcome": "duplicate",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "saved",
+    "delayMs": 3600000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "saved",
+    "delayMs": 86339999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "saved",
+    "delayMs": 86340000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "saved",
+    "delayMs": 86399999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "saved",
+    "delayMs": 86400000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "saved",
+    "delayMs": 86400001,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "saved",
+    "delayMs": 259200000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "ledger",
+    "fault": "saved",
+    "delayMs": 2592000000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "none",
+    "delayMs": 0,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "before",
+    "delayMs": 3600000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "before",
+    "delayMs": 86339999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "accepted",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "before",
+    "delayMs": 86340000,
+    "accepted": 0,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "before",
+    "delayMs": 86399999,
+    "accepted": 0,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "before",
+    "delayMs": 86400000,
+    "accepted": 0,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "before",
+    "delayMs": 86400001,
+    "accepted": 0,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "before",
+    "delayMs": 259200000,
+    "accepted": 0,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "before",
+    "delayMs": 2592000000,
+    "accepted": 0,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "interrupted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "accepted",
+    "delayMs": 3600000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "accepted",
+    "delayMs": 86339999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "replay",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "accepted",
+    "delayMs": 86340000,
+    "accepted": 1,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "accepted",
+    "delayMs": 86399999,
+    "accepted": 1,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "accepted",
+    "delayMs": 86400000,
+    "accepted": 1,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "accepted",
+    "delayMs": 86400001,
+    "accepted": 1,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "accepted",
+    "delayMs": 259200000,
+    "accepted": 1,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "accepted",
+    "delayMs": 2592000000,
+    "accepted": 1,
+    "outcome": "review",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "none",
+        "result": "review"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "saved",
+    "delayMs": 3600000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 3600000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "saved",
+    "delayMs": 86339999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86339999,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "saved",
+    "delayMs": 86340000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86340000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "saved",
+    "delayMs": 86399999,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86399999,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "saved",
+    "delayMs": 86400000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "saved",
+    "delayMs": 86400001,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 86400001,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "saved",
+    "delayMs": 259200000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 259200000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  },
+  {
+    "policy": "guard",
+    "fault": "saved",
+    "delayMs": 2592000000,
+    "accepted": 1,
+    "outcome": "single",
+    "events": [
+      {
+        "timeMs": 0,
+        "provider": "accepted",
+        "result": "interrupted"
+      },
+      {
+        "timeMs": 2592000000,
+        "provider": "none",
+        "result": "complete"
+      }
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-%%HASH%%'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Retry window · A receipt recovery experiment</title>
+<style>%%STYLE%%</style>
+</head>
+<body>
+<header><span>Retry window</span><a href="https://www.prime-systems.co.il/en/fadi">Fadi Badarni</a></header>
+<main>
+<h1>Can one booking send two receipts?</h1>
+<p class="standfirst"><a href="https://docs.stripe.com/webhooks#automatic-retries">Stripe</a> may retry a webhook for three days. <a href="https://resend.com/docs/dashboard/emails/idempotency-keys">Resend</a> remembers an email request for 24 hours when you supply a key. What happens in between?</p>
+<section class="explain" id="fallback">
+<h2>One booking, two possible histories</h2>
+<p>At 72 hours a stored attempt with no reply can mean the provider never got the request. It can also mean the provider accepted it and the reply was lost. In both tests the worker flagged the booking for review.</p>
+<p>Across 25 test cases per strategy, relying on the provider key alone produced six duplicates. Marking the work done before sending lost eight receipts. Saving the reply still left three duplicates. Recording the attempt first produced 13 automatic completions and 12 cases for review.</p>
+<p>The two transit tests below show why starting a retry before a deadline can still lead to a duplicate. All counts describe local runs against an emulator.</p>
+</section>
+<section id="explore" hidden aria-label="Explore recorded runs">
+<div class="controls">
+<label>Where the interruption happens
+<select id="fault">
+<option value="before">Before the email request arrives</option>
+<option value="accepted" selected>After the email is accepted, before the reply</option>
+<option value="saved">After the handler finishes, before acknowledgement</option>
+<option value="none">No interruption</option>
+</select>
+</label>
+<label>Time until the same event returns
+<select id="delay">
+<option value="3600000">1 hour</option>
+<option value="86339999">24 hours minus 1 minute and 1 ms</option>
+<option value="86340000">23 hours 59 minutes · review begins</option>
+<option value="86399999">24 hours minus 1 ms</option>
+<option value="86400000">24 hours exactly</option>
+<option value="86400001">24 hours plus 1 ms</option>
+<option value="259200000" selected>3 days</option>
+<option value="2592000000">30 days · manual replay</option>
+</select></label>
+</div>
+<div id="scale" aria-hidden="true">
+<span class="t0">Booking</span><span class="t1">24 h</span><span class="t2">72 h</span>
+<div class="axis"><span class="retained"></span><span id="marker"></span></div>
+<span class="low">Key retained</span><span class="high">A replay may create a new email</span>
+</div>
+<p id="context"></p>
+<fieldset>
+<legend>Compare how each handler recovers</legend>
+<div class="row captions" aria-hidden="true"><span>Strategy</span><span>First request</span><span>On retry</span><span>Accepted</span><span>Outcome</span></div>
+<div id="runs"></div>
+</fieldset>
+<div class="explain" aria-live="polite" aria-atomic="true"><h2 id="headline"></h2><p id="detail"></p></div>
+<section id="twins" hidden aria-labelledby="twin-title">
+<h2 id="twin-title">Would you send it again?</h2>
+<p id="twinText"></p>
+<div class="comparison" id="comparison"></div>
+<p>Sending again after the key expires risks a duplicate in one case. Doing nothing loses the other receipt. A worker needs new evidence, such as the provider’s message history.</p>
+</section>
+</section>
+<details>
+<summary>Can a retry start in time and still send a duplicate?</summary>
+<p>Yes. The main test assumes the request arrives immediately. In two extra runs, the first email was accepted but its reply was lost. Both replacement workers started 60.001 seconds before the original key expired. Both passed the one-minute check.</p>
+<p><strong>60.001 seconds in transit.</strong> The request arrived exactly at 24 hours. The emulator returned the first ID. It had accepted %%ONTIME%% message.</p>
+<p><strong>60.002 seconds in transit.</strong> One millisecond later the emulator accepted a new request. It had accepted %%LATE%% messages. Both retries reported success.</p>
+<p>A margin only helps if it covers clock differences and the time to reach the provider. These two runs use the emulator’s boundary behavior. You can reproduce them in <code>test/transit.test.ts</code>.</p>
+</details>
+<details>
+<summary>How to read these results</summary>
+<p>Each row comes from a local run. A worker handles a fictional booking. The test interrupts it, opens the same SQLite file in a fresh worker and replays the same event once. For a lost acknowledgement, it discards the completed handler’s reply. Normal runs stop after the first attempt.</p>
+<p>The count comes from the <a href="https://github.com/vercel-labs/emulate/tree/main/packages/%40emulators/resend">Vercel Labs Resend emulator</a> (0.15.0). One accepted message means one record in the emulator. It says nothing about delivery to an inbox. No payment, live webhook or email service is involved.</p>
+<p>The report uses a virtual clock and selected delays, including the <a href="https://docs.stripe.com/webhooks#manual-retries">manual replay window</a>. It does not predict retry times. At exactly 24 hours the emulator still returns the previous ID. A live client should leave a margin. The last strategy uses one minute for illustration.</p>
+<p>A review means a durable flag needs a person or a separate lookup. It never counts as an automatic success. Only sequential retries are tested. See the included tests for different message content and tenant-specific keys.</p>
+<button id="download" hidden type="button">Download the 100 comparison runs as JSON</button>
+</details>
+<noscript>The interactive comparison requires JavaScript. The full table is in results.json.</noscript>
+</main>
+<footer><span id="count"></span><span>Local experiment with fictional data · Built with Codex</span></footer>
+<script type="application/json" id="data">%%DATA%%</script>
+<script type="module">%%SCRIPT%%</script>
+</body></html>

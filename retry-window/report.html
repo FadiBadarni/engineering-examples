@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-A7rl9mgUnMiwIjajuKYryjhrqXr2EGjNZc+BwbkhAbg='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Retry window · A receipt recovery experiment</title>
+<style>:root {
+  --canvas:#000000; --ink:#f0f3f5; --muted:#a0a4aa; --ghost:#636971;
+  --gold:#e2ab38; --light:#e3c672; --deep:#be771c; --on-gold:#040609;
+  --ok:#3dd68c; --line:#1b1e23; --strong:#353a41;
+  background:var(--canvas); color:var(--ink); color-scheme:dark;
+  font:16px/1.48 'IBM Plex Sans',system-ui,sans-serif; font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+[hidden] {display:none !important}
+body {width:min(1050px,90%); margin:0 auto; padding:0 0 32px}
+a {color:inherit; text-underline-offset:.22em;text-decoration-color:var(--ghost)}
+a:hover,summary:hover {color:var(--light)}
+a,button,select,summary,label {touch-action:manipulation}
+button,select,summary,label {cursor:pointer}
+:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+header,footer {display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+header {font-size:.925rem;padding:1.45rem 0;border-bottom:1px solid var(--strong)}
+header span {font-weight:650}
+header a,footer,.standfirst,#context {color:var(--muted)}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.08;letter-spacing:-.05em;font-weight:610;margin:clamp(1.8rem,4vw,3rem) 0 .75rem;text-wrap:balance}
+.standfirst {font-size:clamp(1rem,1.5vw,1.18rem);max-width:76ch;text-wrap:pretty}
+p a {color:var(--ink)}
+.controls {display:grid;grid-template-columns:1.2fr 1fr;gap:1.75rem;margin-top:2rem}
+.controls label {color:var(--muted);font-size:.875rem}
+select {display:block;color:var(--ink);width:100%;min-height:46px;margin-top:.3rem;background:var(--canvas);border:0;border-bottom:1px solid var(--ghost);border-radius:0;font:inherit;font-size:1rem;font-weight:530;white-space:normal}
+select:disabled {color:var(--ghost);cursor:auto}
+#scale {position:relative;margin:1.75rem 0 .6rem;height:4.3rem;font-size:.82rem}
+#scale span {position:absolute}
+.t0,.low {left:0}
+.t1 {left:33.3333%;transform:translateX(-50%)}
+.t2,.high {right:0}
+.low,.high {top:2.7rem;color:var(--muted)}
+.axis {height:3px;position:absolute;inset:2rem 0 auto;background:var(--strong)}
+.retained {height:100%;width:33.3333%;background:var(--gold)}
+#marker {left:100%;height:17px;width:3px;top:-7px;background:var(--ink);transform:translateX(-50%)}
+#context {font-size:.88rem;min-height:1.5em}
+fieldset {margin:2rem 0 0;border:0;padding:0;min-width:0}
+legend {font-size:1.05rem;font-weight:580;padding:0;margin:0 0 .7rem}
+.row {display:grid;grid-template-columns:2fr 1.4fr 1.35fr .85fr 1fr;align-items:baseline;border-bottom:1px solid var(--line);padding:.8rem 0;gap:.5rem}
+.row:not(.captions):hover {background:var(--line)}
+.row:has(:checked) {color:var(--light)}
+.captions {font-size:.83rem;color:var(--muted);border-color:var(--strong);padding:.25rem 0 .55rem}
+.row :nth-child(4) {text-align:center}
+.row :last-child {text-align:right}
+.name {display:flex;align-items:center;gap:.65rem;font-weight:560}
+input[type=radio] {accent-color:var(--gold);width:1rem;height:1rem;margin:0}
+.explain {margin:1.4rem 0 2rem;border-inline-start:3px solid var(--gold);padding:0 0 .05rem 1rem}
+h2 {font-size:1.17rem;font-weight:610;letter-spacing:-.015em}
+.explain p,details p {max-width:81ch;margin:.35rem 0 0;color:var(--muted);text-wrap:pretty}
+#twins {border-top:1px solid var(--strong);padding:1.35rem 0}
+#twins p{color:var(--muted);max-width:84ch;margin:.4rem 0 .65rem;text-wrap:pretty}
+.comparison{display:grid;gap:1.2rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0}
+#twins button{font:inherit;border:1px solid var(--strong);background:var(--canvas);color:var(--ink);display:grid;gap:.2rem;padding:.8rem 1rem;cursor:pointer;min-width:0;text-align:left}
+#twins button[aria-pressed=true]{border-color:var(--gold)}
+#twins button span:nth-child(2){font-size:1.35rem;font-weight:550;letter-spacing:-.03em}
+#twins button span:last-child{font-size:.86rem;color:var(--light)}
+#twins button:hover span:last-child{text-decoration:underline}
+@media(max-width:500px){.comparison{gap:.6rem}#twins button{padding:.6rem;font-size:.86rem}#twins button span:nth-child(2){font-size:1.05rem}}
+details {border-top:1px solid var(--strong);padding:1rem 0}
+summary {width:fit-content}
+details p {margin:1rem 0}
+button {font:inherit;background:var(--gold);color:var(--on-gold);border:0;font-weight:600;padding:.65rem 1rem;border-radius:4px}
+footer {font-size:.8rem;padding:1rem 0;border-top:1px solid var(--strong)}
+@media(max-width:760px){
+  body {width:91%}
+  header{padding:1rem 0}
+  .controls {grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1.55rem}
+  select {font-size:1rem;max-width:100%;white-space:normal}
+  .row {grid-template-columns:minmax(0,1fr) auto;gap:.24rem .5rem;align-items:start;font-size:.89rem}
+  .row .name {grid-column:1;grid-row:1;color:var(--ink);font-size:1rem}
+  .row:has(:checked) .name {color:var(--light)}
+  .row > :last-child {grid-column:2;grid-row:1;font-weight:600}
+  .row > :nth-child(4) {grid-column:2;grid-row:2;text-align:right}
+  .row > :nth-child(4)::after {content:" accepted"}
+  .row > :nth-child(2),.row > :nth-child(3) {padding-inline-start:1.68rem;color:var(--muted);font-size:.8rem;grid-column:1}
+  .row > :nth-child(2)::before {content:"First · "}
+  .row > :nth-child(3)::before {content:"Retry · "}
+  .captions {display:none}
+  #scale {font-size:.75rem}
+  #context {font-size:.85rem;min-height:2.8em}
+  footer {flex-direction:column}
+  fieldset {margin-top:1.4rem}
+}
+@media(max-width:380px){.high {max-width:59%;text-align:right}#scale{height:5.6rem}}
+@media(forced-colors:active){.axis,.retained,#marker{border:1px solid currentColor}}
+@media print {details,footer,header {display:none} :root {color-scheme:light;color:CanvasText;background:Canvas} #context,.standfirst,.explain p,.row:has(:checked) {color:CanvasText}}
+</style>
+</head>
+<body>
+<header><span>Retry window</span><a href="https://www.prime-systems.co.il/en/fadi">Fadi Badarni</a></header>
+<main>
+<h1>Can one booking send two receipts?</h1>
+<p class="standfirst"><a href="https://docs.stripe.com/webhooks#automatic-retries">Stripe</a> may retry a webhook for three days. <a href="https://resend.com/docs/dashboard/emails/idempotency-keys">Resend</a> remembers an email request for 24 hours when you supply a key. What happens in between?</p>
+<section class="explain" id="fallback">
+<h2>One booking, two possible histories</h2>
+<p>At 72 hours a stored attempt with no reply can mean the provider never got the request. It can also mean the provider accepted it and the reply was lost. In both tests the worker flagged the booking for review.</p>
+<p>Across 25 test cases per strategy, relying on the provider key alone produced six duplicates. Marking the work done before sending lost eight receipts. Saving the reply still left three duplicates. Recording the attempt first produced 13 automatic completions and 12 cases for review.</p>
+<p>The two transit tests below show why starting a retry before a deadline can still lead to a duplicate. All counts describe local runs against an emulator.</p>
+</section>
+<section id="explore" hidden aria-label="Explore recorded runs">
+<div class="controls">
+<label>Where the interruption happens
+<select id="fault">
+<option value="before">Before the email request arrives</option>
+<option value="accepted" selected>After the email is accepted, before the reply</option>
+<option value="saved">After the handler finishes, before acknowledgement</option>
+<option value="none">No interruption</option>
+</select>
+</label>
+<label>Time until the same event returns
+<select id="delay">
+<option value="3600000">1 hour</option>
+<option value="86339999">24 hours minus 1 minute and 1 ms</option>
+<option value="86340000">23 hours 59 minutes · review begins</option>
+<option value="86399999">24 hours minus 1 ms</option>
+<option value="86400000">24 hours exactly</option>
+<option value="86400001">24 hours plus 1 ms</option>
+<option value="259200000" selected>3 days</option>
+<option value="2592000000">30 days · manual replay</option>
+</select></label>
+</div>
+<div id="scale" aria-hidden="true">
+<span class="t0">Booking</span><span class="t1">24 h</span><span class="t2">72 h</span>
+<div class="axis"><span class="retained"></span><span id="marker"></span></div>
+<span class="low">Key retained</span><span class="high">A replay may create a new email</span>
+</div>
+<p id="context"></p>
+<fieldset>
+<legend>Compare how each handler recovers</legend>
+<div class="row captions" aria-hidden="true"><span>Strategy</span><span>First request</span><span>On retry</span><span>Accepted</span><span>Outcome</span></div>
+<div id="runs"></div>
+</fieldset>
+<div class="explain" aria-live="polite" aria-atomic="true"><h2 id="headline"></h2><p id="detail"></p></div>
+<section id="twins" hidden aria-labelledby="twin-title">
+<h2 id="twin-title">Would you send it again?</h2>
+<p id="twinText"></p>
+<div class="comparison" id="comparison"></div>
+<p>Sending again after the key expires risks a duplicate in one case. Doing nothing loses the other receipt. A worker needs new evidence, such as the provider’s message history.</p>
+</section>
+</section>
+<details>
+<summary>Can a retry start in time and still send a duplicate?</summary>
+<p>Yes. The main test assumes the request arrives immediately. In two extra runs, the first email was accepted but its reply was lost. Both replacement workers started 60.001 seconds before the original key expired. Both passed the one-minute check.</p>
+<p><strong>60.001 seconds in transit.</strong> The request arrived exactly at 24 hours. The emulator returned the first ID. It had accepted 1 message.</p>
+<p><strong>60.002 seconds in transit.</strong> One millisecond later the emulator accepted a new request. It had accepted 2 messages. Both retries reported success.</p>
+<p>A margin only helps if it covers clock differences and the time to reach the provider. These two runs use the emulator’s boundary behavior. You can reproduce them in <code>test/transit.test.ts</code>.</p>
+</details>
+<details>
+<summary>How to read these results</summary>
+<p>Each row comes from a local run. A worker handles a fictional booking. The test interrupts it, opens the same SQLite file in a fresh worker and replays the same event once. For a lost acknowledgement, it discards the completed handler’s reply. Normal runs stop after the first attempt.</p>
+<p>The count comes from the <a href="https://github.com/vercel-labs/emulate/tree/main/packages/%40emulators/resend">Vercel Labs Resend emulator</a> (0.15.0). One accepted message means one record in the emulator. It says nothing about delivery to an inbox. No payment, live webhook or email service is involved.</p>
+<p>The report uses a virtual clock and selected delays, including the <a href="https://docs.stripe.com/webhooks#manual-retries">manual replay window</a>. It does not predict retry times. At exactly 24 hours the emulator still returns the previous ID. A live client should leave a margin. The last strategy uses one minute for illustration.</p>
+<p>A review means a durable flag needs a person or a separate lookup. It never counts as an automatic success. Only sequential retries are tested. See the included tests for different message content and tenant-specific keys.</p>
+<button id="download" hidden type="button">Download the 100 comparison runs as JSON</button>
+</details>
+<noscript>The interactive comparison requires JavaScript. The full table is in results.json.</noscript>
+</main>
+<footer><span id="count"></span><span>Local experiment with fictional data · Built with Codex</span></footer>
+<script type="application/json" id="data">[{"policy":"key","fault":"none","delayMs":0,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"before","delayMs":3600000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":3600000,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"before","delayMs":86339999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86339999,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"before","delayMs":86340000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86340000,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"before","delayMs":86399999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86399999,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"before","delayMs":86400000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86400000,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"before","delayMs":86400001,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86400001,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"before","delayMs":259200000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":259200000,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"before","delayMs":2592000000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":2592000000,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"accepted","delayMs":3600000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":3600000,"provider":"replay","result":"complete"}]},{"policy":"key","fault":"accepted","delayMs":86339999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86339999,"provider":"replay","result":"complete"}]},{"policy":"key","fault":"accepted","delayMs":86340000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86340000,"provider":"replay","result":"complete"}]},{"policy":"key","fault":"accepted","delayMs":86399999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86399999,"provider":"replay","result":"complete"}]},{"policy":"key","fault":"accepted","delayMs":86400000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400000,"provider":"replay","result":"complete"}]},{"policy":"key","fault":"accepted","delayMs":86400001,"accepted":2,"outcome":"duplicate","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400001,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"accepted","delayMs":259200000,"accepted":2,"outcome":"duplicate","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":259200000,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"accepted","delayMs":2592000000,"accepted":2,"outcome":"duplicate","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":2592000000,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"saved","delayMs":3600000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":3600000,"provider":"replay","result":"complete"}]},{"policy":"key","fault":"saved","delayMs":86339999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86339999,"provider":"replay","result":"complete"}]},{"policy":"key","fault":"saved","delayMs":86340000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86340000,"provider":"replay","result":"complete"}]},{"policy":"key","fault":"saved","delayMs":86399999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86399999,"provider":"replay","result":"complete"}]},{"policy":"key","fault":"saved","delayMs":86400000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400000,"provider":"replay","result":"complete"}]},{"policy":"key","fault":"saved","delayMs":86400001,"accepted":2,"outcome":"duplicate","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400001,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"saved","delayMs":259200000,"accepted":2,"outcome":"duplicate","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":259200000,"provider":"accepted","result":"complete"}]},{"policy":"key","fault":"saved","delayMs":2592000000,"accepted":2,"outcome":"duplicate","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":2592000000,"provider":"accepted","result":"complete"}]},{"policy":"early","fault":"none","delayMs":0,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"complete"}]},{"policy":"early","fault":"before","delayMs":3600000,"accepted":0,"outcome":"missing","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":3600000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"before","delayMs":86339999,"accepted":0,"outcome":"missing","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86339999,"provider":"none","result":"complete"}]},{"policy":"early","fault":"before","delayMs":86340000,"accepted":0,"outcome":"missing","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86340000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"before","delayMs":86399999,"accepted":0,"outcome":"missing","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86399999,"provider":"none","result":"complete"}]},{"policy":"early","fault":"before","delayMs":86400000,"accepted":0,"outcome":"missing","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86400000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"before","delayMs":86400001,"accepted":0,"outcome":"missing","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86400001,"provider":"none","result":"complete"}]},{"policy":"early","fault":"before","delayMs":259200000,"accepted":0,"outcome":"missing","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":259200000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"before","delayMs":2592000000,"accepted":0,"outcome":"missing","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":2592000000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"accepted","delayMs":3600000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":3600000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"accepted","delayMs":86339999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86339999,"provider":"none","result":"complete"}]},{"policy":"early","fault":"accepted","delayMs":86340000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86340000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"accepted","delayMs":86399999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86399999,"provider":"none","result":"complete"}]},{"policy":"early","fault":"accepted","delayMs":86400000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"accepted","delayMs":86400001,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400001,"provider":"none","result":"complete"}]},{"policy":"early","fault":"accepted","delayMs":259200000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":259200000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"accepted","delayMs":2592000000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":2592000000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"saved","delayMs":3600000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":3600000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"saved","delayMs":86339999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86339999,"provider":"none","result":"complete"}]},{"policy":"early","fault":"saved","delayMs":86340000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86340000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"saved","delayMs":86399999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86399999,"provider":"none","result":"complete"}]},{"policy":"early","fault":"saved","delayMs":86400000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"saved","delayMs":86400001,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400001,"provider":"none","result":"complete"}]},{"policy":"early","fault":"saved","delayMs":259200000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":259200000,"provider":"none","result":"complete"}]},{"policy":"early","fault":"saved","delayMs":2592000000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":2592000000,"provider":"none","result":"complete"}]},{"policy":"ledger","fault":"none","delayMs":0,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"before","delayMs":3600000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":3600000,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"before","delayMs":86339999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86339999,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"before","delayMs":86340000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86340000,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"before","delayMs":86399999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86399999,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"before","delayMs":86400000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86400000,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"before","delayMs":86400001,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86400001,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"before","delayMs":259200000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":259200000,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"before","delayMs":2592000000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":2592000000,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"accepted","delayMs":3600000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":3600000,"provider":"replay","result":"complete"}]},{"policy":"ledger","fault":"accepted","delayMs":86339999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86339999,"provider":"replay","result":"complete"}]},{"policy":"ledger","fault":"accepted","delayMs":86340000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86340000,"provider":"replay","result":"complete"}]},{"policy":"ledger","fault":"accepted","delayMs":86399999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86399999,"provider":"replay","result":"complete"}]},{"policy":"ledger","fault":"accepted","delayMs":86400000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400000,"provider":"replay","result":"complete"}]},{"policy":"ledger","fault":"accepted","delayMs":86400001,"accepted":2,"outcome":"duplicate","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400001,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"accepted","delayMs":259200000,"accepted":2,"outcome":"duplicate","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":259200000,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"accepted","delayMs":2592000000,"accepted":2,"outcome":"duplicate","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":2592000000,"provider":"accepted","result":"complete"}]},{"policy":"ledger","fault":"saved","delayMs":3600000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":3600000,"provider":"none","result":"complete"}]},{"policy":"ledger","fault":"saved","delayMs":86339999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86339999,"provider":"none","result":"complete"}]},{"policy":"ledger","fault":"saved","delayMs":86340000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86340000,"provider":"none","result":"complete"}]},{"policy":"ledger","fault":"saved","delayMs":86399999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86399999,"provider":"none","result":"complete"}]},{"policy":"ledger","fault":"saved","delayMs":86400000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400000,"provider":"none","result":"complete"}]},{"policy":"ledger","fault":"saved","delayMs":86400001,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400001,"provider":"none","result":"complete"}]},{"policy":"ledger","fault":"saved","delayMs":259200000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":259200000,"provider":"none","result":"complete"}]},{"policy":"ledger","fault":"saved","delayMs":2592000000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":2592000000,"provider":"none","result":"complete"}]},{"policy":"guard","fault":"none","delayMs":0,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"complete"}]},{"policy":"guard","fault":"before","delayMs":3600000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":3600000,"provider":"accepted","result":"complete"}]},{"policy":"guard","fault":"before","delayMs":86339999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86339999,"provider":"accepted","result":"complete"}]},{"policy":"guard","fault":"before","delayMs":86340000,"accepted":0,"outcome":"review","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86340000,"provider":"none","result":"review"}]},{"policy":"guard","fault":"before","delayMs":86399999,"accepted":0,"outcome":"review","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86399999,"provider":"none","result":"review"}]},{"policy":"guard","fault":"before","delayMs":86400000,"accepted":0,"outcome":"review","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86400000,"provider":"none","result":"review"}]},{"policy":"guard","fault":"before","delayMs":86400001,"accepted":0,"outcome":"review","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":86400001,"provider":"none","result":"review"}]},{"policy":"guard","fault":"before","delayMs":259200000,"accepted":0,"outcome":"review","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":259200000,"provider":"none","result":"review"}]},{"policy":"guard","fault":"before","delayMs":2592000000,"accepted":0,"outcome":"review","events":[{"timeMs":0,"provider":"interrupted","result":"interrupted"},{"timeMs":2592000000,"provider":"none","result":"review"}]},{"policy":"guard","fault":"accepted","delayMs":3600000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":3600000,"provider":"replay","result":"complete"}]},{"policy":"guard","fault":"accepted","delayMs":86339999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86339999,"provider":"replay","result":"complete"}]},{"policy":"guard","fault":"accepted","delayMs":86340000,"accepted":1,"outcome":"review","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86340000,"provider":"none","result":"review"}]},{"policy":"guard","fault":"accepted","delayMs":86399999,"accepted":1,"outcome":"review","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86399999,"provider":"none","result":"review"}]},{"policy":"guard","fault":"accepted","delayMs":86400000,"accepted":1,"outcome":"review","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400000,"provider":"none","result":"review"}]},{"policy":"guard","fault":"accepted","delayMs":86400001,"accepted":1,"outcome":"review","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400001,"provider":"none","result":"review"}]},{"policy":"guard","fault":"accepted","delayMs":259200000,"accepted":1,"outcome":"review","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":259200000,"provider":"none","result":"review"}]},{"policy":"guard","fault":"accepted","delayMs":2592000000,"accepted":1,"outcome":"review","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":2592000000,"provider":"none","result":"review"}]},{"policy":"guard","fault":"saved","delayMs":3600000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":3600000,"provider":"none","result":"complete"}]},{"policy":"guard","fault":"saved","delayMs":86339999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86339999,"provider":"none","result":"complete"}]},{"policy":"guard","fault":"saved","delayMs":86340000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86340000,"provider":"none","result":"complete"}]},{"policy":"guard","fault":"saved","delayMs":86399999,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86399999,"provider":"none","result":"complete"}]},{"policy":"guard","fault":"saved","delayMs":86400000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400000,"provider":"none","result":"complete"}]},{"policy":"guard","fault":"saved","delayMs":86400001,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":86400001,"provider":"none","result":"complete"}]},{"policy":"guard","fault":"saved","delayMs":259200000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":259200000,"provider":"none","result":"complete"}]},{"policy":"guard","fault":"saved","delayMs":2592000000,"accepted":1,"outcome":"single","events":[{"timeMs":0,"provider":"accepted","result":"interrupted"},{"timeMs":2592000000,"provider":"none","result":"complete"}]}]</script>
+<script type="module">// Standalone report. All rows are recorded by the test runner.
+function pick(id) {
+    const el = document.getElementById(id);
+    if (!el)
+        throw new Error('Missing report control ' + id);
+    return el;
+}
+const raw = pick('data').textContent || '[]';
+const rows = JSON.parse(raw);
+const strategies = { key: 'Provider key only', early: 'Mark done first', ledger: 'Save the reply', guard: 'Record the attempt' };
+const legend = { single: 'One receipt', duplicate: 'Duplicate', missing: 'Missing', review: 'Review', unresolved: 'Unresolved' };
+const providers = { none: 'No request', interrupted: 'Stopped early', accepted: 'New receipt', replay: 'Same ID' };
+const fault = pick('fault');
+const delay = pick('delay');
+const holder = pick('runs');
+const scale = pick('scale');
+const note = pick('context');
+const title = pick('headline');
+const detail = pick('detail');
+const names = Object.keys(strategies);
+let selected = 'ledger';
+function excerpt(r) {
+    if (r.outcome === 'duplicate') {
+        title.textContent = 'Two messages accepted for one booking.';
+        detail.textContent = r.fault === 'accepted' ?
+            'The first request succeeded but its reply was lost. No saved ID was available on retry. The emulator had forgotten the key and accepted the same message again.' :
+            'The handler finished, but the webhook sender missed the acknowledgement. On retry the worker had no durable receipt to consult. The emulator accepted the same key again.';
+    }
+    else if (r.outcome === 'missing') {
+        title.textContent = 'The handler reported success. No message was accepted.';
+        detail.textContent = 'The worker saved “done” before sending and then stopped. The next worker trusted that record and skipped the only chance to send the receipt.';
+    }
+    else if (r.outcome === 'review') {
+        title.textContent = 'Did the provider accept the first request?';
+        detail.textContent = 'It found an attempt without an ID and flagged it for review. The test can see ' + (r.accepted === 1 ? 'one accepted message' : 'zero accepted messages') + '. The handler cannot. Check the provider history before deciding whether to send again.';
+    }
+    else if (r.fault === 'none') {
+        title.textContent = 'All four strategies work when nothing interrupts them.';
+        detail.textContent = 'One worker finishes on the first try. Choose an interruption to see which assumptions break when another worker has to take over.';
+    }
+    else if (r.fault === 'before') {
+        title.textContent = 'Only the second worker reached the provider.';
+        detail.textContent = 'The first worker stopped on the way to the provider. A second attempt was necessary. A “done” record written too soon would have prevented it.';
+    }
+    else if (r.events[1]?.provider === 'replay') {
+        title.textContent = 'Two requests, one email ID.';
+        detail.textContent = 'The provider still remembered the key and returned the original ID. The application got a usable receipt without creating a second message.';
+    }
+    else if (r.policy === 'early') {
+        title.textContent = 'This time the early marker happened to be right.';
+        detail.textContent = 'The first request reached the provider. Change the interruption to before the email request arrives. The same shortcut then skips a receipt that was never sent.';
+    }
+    else {
+        title.textContent = 'The saved receipt survived the lost acknowledgement.';
+        detail.textContent = 'The second worker read the ID from SQLite and finished without contacting the provider. This still works long after the provider forgets the key.';
+    }
+}
+function span(text) {
+    const el = document.createElement('span');
+    el.textContent = text;
+    return el;
+}
+const radios = names.map(policy => {
+    const row = document.createElement('label');
+    row.className = 'row';
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'policy';
+    radio.checked = policy === selected;
+    const label = span(strategies[policy]);
+    label.className = 'name';
+    label.prepend(radio);
+    const first = span(''), retry = span(''), count = span(''), result = span('');
+    row.append(label, first, retry, count, result);
+    holder.append(row);
+    radio.addEventListener('change', () => { selected = policy; render(); });
+    return { policy, radio, first, retry, count, result };
+});
+function compare(time) {
+    const twins = pick('twins');
+    const pair = rows.filter(r => r.policy === 'guard' && r.delayMs === time && r.outcome === 'review'
+        && (r.fault === 'before' || r.fault === 'accepted'));
+    twins.hidden = pair.length !== 2 || delay.disabled;
+    if (twins.hidden)
+        return;
+    const options = pick('comparison');
+    const focused = options.contains(document.activeElement);
+    const label = delay.selectedOptions[0]?.textContent?.split(' · ')[0] || '';
+    pick('twinText').textContent = 'At ' + label.toLowerCase() + ', two workers can read the same local record. Each finds an attempt with no saved reply. Only the test can see what happened at the provider.';
+    options.replaceChildren(...pair.map(r => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const name = r.fault === 'accepted' ? 'Reply lost' : 'Request lost';
+        const explain = span(name);
+        const count = span(String(r.accepted) + ' accepted');
+        const action = span('Inspect run');
+        b.append(explain, count, action);
+        b.setAttribute('aria-label', name + ', ' + count.textContent + '. Inspect the recorded run.');
+        b.setAttribute('aria-pressed', String(fault.value === r.fault && selected === 'guard'));
+        b.addEventListener('click', () => {
+            fault.value = r.fault;
+            selected = 'guard';
+            for (const item of radios)
+                item.radio.checked = item.policy === 'guard';
+            render();
+            pick('headline').scrollIntoView({ block: 'center' });
+        });
+        return b;
+    }));
+    if (focused)
+        options.querySelector('button[aria-pressed="true"]')?.focus({ preventScroll: true });
+}
+function render() {
+    delay.disabled = fault.value === 'none';
+    const time = delay.disabled ? 0 : Number(delay.value);
+    const day = 86_400_000;
+    const long = time > day * 3;
+    scale.hidden = delay.disabled || long;
+    pick('marker').style.left = (100 * time / (day * 3)) + '%';
+    note.textContent = delay.disabled ? 'Each strategy ran once. There was no retry.' :
+        long ? 'A manual replay at day 30 falls outside both the automatic retry period and the key’s retention window.' :
+            time === day ? 'The emulator still reuses the ID at exactly 24 hours. Treat the boundary as uncertain in production.' :
+                time > day ? 'The original key has expired if an email was accepted at the start.' :
+                    time >= day - 60_000 ? 'The final minute falls inside the review buffer used by the last strategy.' :
+                        'The original key is still valid if an email was accepted at the start.';
+    for (const item of radios) {
+        const r = rows.find(q => q.policy === item.policy && q.fault === fault.value && q.delayMs === time);
+        if (!r || !r.events[0])
+            throw new Error('Recording unavailable');
+        item.first.textContent = providers[r.events[0].provider];
+        item.retry.textContent = r.events[1] ? providers[r.events[1].provider] : 'No retry';
+        item.count.textContent = String(r.accepted);
+        item.result.textContent = legend[r.outcome];
+        item.radio.setAttribute('aria-label', [strategies[item.policy], 'First attempt ' + item.first.textContent, 'Retry ' + item.retry.textContent, r.accepted + ' accepted', item.result.textContent].join('. '));
+        if (selected === item.policy)
+            excerpt(r);
+    }
+    compare(time);
+}
+fault.addEventListener('change', render);
+delay.addEventListener('change', render);
+pick('count').textContent = rows.length + ' comparison runs and 2 transit checks';
+pick('download').addEventListener('click', () => {
+    const file = new Blob([JSON.stringify(rows, null, 2) + '\n'], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = 'retry-window.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+render();
+pick('fallback').hidden = true;
+pick('explore').hidden = false;
+pick('download').hidden = false;
+export {};
+</script>
+</body></html>

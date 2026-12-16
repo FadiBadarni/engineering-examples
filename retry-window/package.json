@@ -1,0 +1,26 @@
+{
+  "name": "retry-window",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Test how a receipt handler recovers when a webhook outlives the email provider’s replay window.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "oxlint src test web example",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "report": "npm run build && node dist/src/cli.js report",
+    "check": "npm run build && node dist/src/cli.js check"
+  },
+  "dependencies": {
+    "@emulators/core": "0.15.0",
+    "@emulators/resend": "0.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "oxlint": "^1.0.0",
+    "typescript": "5.9.3"
+  }
+}

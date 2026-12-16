@@ -1,5 +1,17 @@
 # Engineering examples
 
+## [Why did the reminder arrive after the receipt?](paid-before-failure/)
+
+The same customer gets a payment receipt and then a request to pay. The two notifications have different IDs. An event-ID check accepts both.
+
+I compared two workers across 280 histories using the Loops SDK with a local recorder. Checking the invoice kept all 70 reminders that were due and skipped 210 that were stale. [One test](paid-before-failure/test/ordering.test.ts) still triggers a late request when payment happens just after the last check.
+
+## [Should a worker retry when the reply goes missing?](retry-window/)
+
+A booking worker restarts after three days. Did its receipt request disappear, or did the provider accept it and lose the reply? The local database looks the same in both cases.
+
+[Compare four recovery policies](retry-window/#what-changed-the-result) against a local Resend emulator. The most cautious one leaves 12 of 25 cases for review. Six had already succeeded and six had never arrived. [Download the report](retry-window/report.html) and open it locally to compare the traces offline.
+
 ## [The invoice and the order both say €100. What changed?](invoice-review/)
 
 | Product | Ordered | Billed |
@@ -27,4 +39,4 @@ A Java check runs Poppler against my public CV and a one-byte control. The two p
 
 ## How these examples were made
 
-The invoice and booking examples use fictional data. The PDF check uses my published CV. Codex assisted with the design, implementation, tests and documentation. Claude Fable 5.2 and Claude Opus 5.5 each extracted the invoice text into structured fields without seeing the orders or expected decisions. The [invoice notes](invoice-review/#how-this-was-built) describe what the comparison can establish.
+The payment, invoice and booking examples use fictional data. The PDF check uses my published CV. Codex assisted with the design, implementation, tests and documentation. Claude Fable 5.2 and Claude Opus 5.5 each extracted the invoice text into structured fields without seeing the orders or expected decisions. The [invoice notes](invoice-review/#how-this-was-built) describe what the comparison can establish.
