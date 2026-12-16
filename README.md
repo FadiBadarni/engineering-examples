@@ -1,5 +1,11 @@
 # Engineering examples
 
+## [Which recording earned that score?](attempt-feedback/)
+
+A learner records a phrase twice. The second take scores 94. The first take’s 71 arrives late. Even a service that ignores duplicate messages can now show 71 beside the second take.
+
+[Trace one failure](attempt-feedback/#follow-a-single-retry) or [run the NestJS and Firestore tests](attempt-feedback/#reproduce). Filtering duplicate events still left the wrong final score in 17 of 45 simulated orders. Storing each score with its recording passed all 315 checks, including the intermediate states.
+
 ## [Where did the Hebrew search setting go?](search-locale/)
 
 Changing the model profile made a custom search tool disappear. [Four offline runs](search-locale/#one-query-four-routes) show when Pydantic AI selects native search and how to keep the same SearchApi parameters across profiles.
@@ -43,4 +49,4 @@ A Java check runs Poppler against my public CV and a one-byte control. The two p
 
 ## How these examples were made
 
-The payment, invoice and booking examples use fictional data. The PDF check uses my published CV. Codex assisted with the design, implementation, tests and documentation. Claude Fable 5.2 and Claude Opus 5.5 each extracted the invoice text into structured fields without seeing the orders or expected decisions. The [invoice notes](invoice-review/#how-this-was-built) describe what the comparison can establish.
+The recording, payment, invoice and booking examples use fictional data. The PDF check uses my published CV. Codex assisted with the design, implementation, tests and documentation. Claude Fable 5.2 and Claude Opus 5.5 each extracted the invoice text into structured fields without seeing the orders or expected decisions. The [invoice notes](invoice-review/#how-this-was-built) describe what the comparison can establish.
