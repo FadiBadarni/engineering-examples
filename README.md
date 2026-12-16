@@ -1,5 +1,9 @@
 # Engineering examples
 
+## [Where did the Hebrew search setting go?](search-locale/)
+
+Changing the model profile made a custom search tool disappear. [Four offline runs](search-locale/#one-query-four-routes) show when Pydantic AI selects native search and how to keep the same SearchApi parameters across profiles.
+
 ## [Why did the reminder arrive after the receipt?](paid-before-failure/)
 
 The same customer gets a payment receipt and then a request to pay. The two notifications have different IDs. An event-ID check accepts both.

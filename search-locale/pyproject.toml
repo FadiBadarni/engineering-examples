@@ -1,0 +1,28 @@
+[project]
+name = "search-locale"
+version = "0.1.0"
+description = "An offline Pydantic AI web search integration study using SearchApi response fixtures"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic-ai-slim==2.81.0",
+    "httpx==0.29.0",
+    "pydantic==2.14.4",
+]
+
+[dependency-groups]
+dev = ["mypy>=1.18,<3", "ruff>=0.13,<1"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 96
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP", "ASYNC", "RUF"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+warn_unreachable = true
